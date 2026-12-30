@@ -10,8 +10,12 @@ const requiredFiles = [
   'index.html',
   '404.html',
   'favicon.svg',
+  'og-cover.svg',
   '_headers',
   'robots.txt',
+  'sitemap.xml',
+  'llms.txt',
+  'llms-full.txt',
   'styles/tokens.css',
   'styles/layout.css',
   'data/capabilities.js',
@@ -56,6 +60,16 @@ for (const tag of ['<header', '<nav', '<main', '<footer', '<search']) {
 }
 if (/onclick=/i.test(html)) errors.push('Disallowed inline onclick handler found in index.html');
 if (/type="module"/i.test(html)) errors.push('Avoid type="module" so file:// offline mode stays compatible');
+if (!html.includes('rel="canonical"')) errors.push('Missing canonical link in index.html');
+if (!html.includes('property="og:image"')) errors.push('Missing og:image meta in index.html');
+const jsonLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+if (!jsonLdMatch) {
+  errors.push('Missing JSON-LD structured data in index.html');
+} else {
+  try { JSON.parse(jsonLdMatch[1]); } catch (err) { errors.push(`Invalid JSON-LD in index.html: ${err.message}`); }
+}
+const robotsTxt = fs.existsSync(path.join(siteDir, 'robots.txt')) ? fs.readFileSync(path.join(siteDir, 'robots.txt'), 'utf8') : '';
+if (!robotsTxt.includes('Sitemap:')) errors.push('robots.txt missing Sitemap directive');
 
 // Verify all local href/src references in index.html resolve to existing files
 for (const match of html.matchAll(/(?:href|src)="(\.\/[^"]+)"/g)) {

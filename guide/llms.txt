@@ -1,0 +1,23 @@
+# AgentForge Lab — AI Agent 工程实战开发指引
+
+> 一套面向软件工程师的渐进式 AI Agent 实战手册（https://agent-forge-lab.pages.dev/）。通过一个统一演进的 TypeScript / Node.js 全栈项目，从原生 LLM API 起步，完整掌握 14 项核心能力、Phase 0–11 实战路线、8 大企业应用场景以及 MCP / A2A / ACP / ANP 四大智能体协议。
+
+## 核心入口
+
+- [交互式开发指引首页](https://agent-forge-lab.pages.dev/): 包含 Agent Loop 交互模拟器、12 阶段展开教程、代码骨架、架构选型表与全站搜索
+- [完整纯文本知识文档 (llms-full.txt)](https://agent-forge-lab.pages.dev/llms-full.txt): 面向 LLM 与 AI 搜索引擎优化的完整结构化 Markdown 内容
+
+## 核心知识结构
+
+- **Agent 本质公式**: `Agent = LLM（推理规划）+ Memory（上下文/RAG/Redis）+ Tools & MCP（行动接口）+ Runtime Loop（状态转移与安全护栏）`
+- **推荐 7 步学习顺序**: 1. Chat / Responses API → 2. Structured Output (JSON Schema) → 3. Function / Tool Calling → 4. Streaming (SSE) → 5. Embedding + RAG (pgvector) → 6. MCP → 7. Autonomous Agent Runtime
+- **12 阶段实战路线 (Phase 0–11)**:
+  - Phase 0–3（基础与工具）: Chat Agent、Resume Agent、Weather Agent、Travel Agent
+  - Phase 4–8（知识与多模态）: Knowledge Agent (RAG)、Vision Agent、Image Agent、Meeting Agent (STT/TTS)、Document Agent (File API)
+  - Phase 9–11（协议与自主智能体）: Developer Agent (MCP)、Coding Agent (Runtime)、Autonomous Agent (Memory + Planning + HITL)
+- **四大智能体协议分层**:
+  - MCP (Model Context Protocol): 单个 Agent ↔ 本地/企业工具与数据（AI 的 USB-C）
+  - A2A (Agent2Agent Protocol): 跨框架、跨企业 Agent ↔ Agent 有状态 Task 协作（Agent Card + JSON-RPC）
+  - ACP (Agent Client Protocol & Agent Communication Protocol): 辨析 IDE↔Coding Agent (`stdio` JSON-RPC) 与多框架 REST 通信协议
+  - ANP (Agent Network Protocol): 开放互联网去中心化 P2P 协作（W3C DID `did:wba` + 元协议动态协商）
+- **推荐工程栈**: Node.js LTS, pnpm, TypeScript, Fastify, native fetch, Zod, PostgreSQL + pgvector, Drizzle ORM, Redis, S3 Compatible Storage, 先原生 API 后框架（LangGraph / Mastra / OpenAI Agents SDK）

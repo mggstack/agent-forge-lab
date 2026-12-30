@@ -10,12 +10,88 @@
         localStorage.getItem('color-scheme') ?? 'light dark';
     } catch {}
   </script>
-  <title>Agent 工程实战开发指引 | AgentForge Lab 全栈路线图</title>
-  <meta name="description" content="AgentForge Lab 交互式 AI Agent 工程实战开发指引：涵盖 14 项 LLM API 能力、Phase 0–11 渐进实战路线、MCP / A2A / ACP / ANP 协议与企业应用场景。">
+  <title>Agent 工程实战开发指引 | AgentForge Lab 全栈路线图（MCP / A2A / ACP / ANP）</title>
+  <meta name="description" content="AgentForge Lab 交互式 AI Agent 工程实战开发指引：用一个持续演进的 TypeScript 全栈项目吃透 14 项 LLM API 能力、Phase 0–11 实战路线、pgvector RAG 与 MCP / A2A / ACP / ANP 四大智能体协议。">
+  <meta name="keywords" content="AI Agent开发,Agent开发路线图,LLM API,Function Calling,RAG,pgvector,MCP,A2A,ACP,ANP,AgentForge Lab,TypeScript Agent">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://agent-forge-lab.pages.dev/">
+  <link rel="alternate" type="text/plain" title="AgentForge Lab LLMs Summary" href="./llms.txt">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AgentForge Lab">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://agent-forge-lab.pages.dev/">
   <meta property="og:title" content="Agent 工程实战开发指引 | AgentForge Lab 全栈路线图">
-  <meta property="og:description" content="用一个持续演进的全栈项目深入理解 Agent 原理、工程开发、四大智能体协议与生产落地。">
+  <meta property="og:description" content="用一个持续演进的全栈项目深入理解 Agent 原理、14 项 LLM API、Phase 0–11 开发与 MCP / A2A / ACP / ANP 四大智能体协议。">
+  <meta property="og:image" content="https://agent-forge-lab.pages.dev/og-cover.svg">
+  <meta property="og:image:alt" content="AgentForge Lab AI Agent 工程实战开发指引封面图">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Agent 工程实战开发指引 | AgentForge Lab 全栈路线图">
+  <meta name="twitter:description" content="14 项 LLM API · Phase 0–11 实战路线 · MCP / A2A / ACP / ANP 协议解析与原生 API 优先代码骨架。">
+  <meta name="twitter:image" content="https://agent-forge-lab.pages.dev/og-cover.svg">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://agent-forge-lab.pages.dev/#website",
+        "url": "https://agent-forge-lab.pages.dev/",
+        "name": "AgentForge Lab — AI Agent 工程实战开发指引",
+        "inLanguage": "zh-CN",
+        "description": "面向开发者的渐进式 AI Agent 工程实战手册，涵盖 14 项 LLM API、Phase 0–11 路线图与 MCP/A2A/ACP/ANP 协议。"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://agent-forge-lab.pages.dev/#guide",
+        "headline": "用一个持续演进的项目，吃透现代 AI Agent 开发",
+        "url": "https://agent-forge-lab.pages.dev/",
+        "inLanguage": "zh-CN",
+        "proficiencyLevel": "Beginner to Advanced",
+        "dependencies": "Node.js LTS, pnpm, TypeScript, Fastify, PostgreSQL, pgvector, Redis",
+        "about": ["AI Agent", "LLM API", "Function Calling", "RAG", "Model Context Protocol (MCP)", "Agent2Agent Protocol (A2A)", "Agent Client Protocol (ACP)", "Agent Network Protocol (ANP)"]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://agent-forge-lab.pages.dev/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "AI Agent 的核心运行原理是什么？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI Agent 的本质是由 LLM 驱动状态转移的受控 while 循环：Agent = LLM（推理规划）+ Memory（历史窗口/Redis/pgvector RAG）+ Tools/MCP（外部行动接口）+ Runtime Loop（步数预算、沙箱与人工审批护栏）。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "MCP、A2A、ACP、ANP 四大智能体协议有什么区别？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "四大协议分层互补：MCP 连接单个 Agent 与本地/企业工具数据；A2A 通过 Agent Card 与有状态 Task 解决跨框架/跨企业 Agent 协作；ACP 包含 IDE 对接 Coding Agent 的 Agent Client Protocol（stdio JSON-RPC）与多框架 REST 的 Agent Communication Protocol；ANP 基于 W3C DID（did:wba）与元协议协商面向开放互联网 P2P 智能体互联。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "开发 AI Agent 应该先用原生 API 还是直接上 LangGraph/CrewAI 框架？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "推荐先在 Phase 0–9 使用原生 API（TypeScript + fetch）手写 SSE 流式读取、Structured Output 校验与 while 工具调用循环，彻底掌握协议细节后，再在需要复杂图状态机、Checkpoint 持久化与人工审批恢复时平滑迁移到 LangGraph、Mastra 或 OpenAI Agents SDK。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "系统学习现代 LLM API 与 Agent 开发的推荐顺序是什么？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "推荐按 7 步渐进：1. Chat/Responses API → 2. Structured Output（JSON Schema）→ 3. Function/Tool Calling → 4. Streaming（SSE）→ 5. Embedding + RAG（PostgreSQL + pgvector）→ 6. MCP → 7. Autonomous Agent（Memory + Planning + Runtime）。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="./styles/tokens.css">
   <link rel="stylesheet" href="./styles/layout.css">
   <script defer src="./data/capabilities.js"></script>
@@ -257,8 +333,20 @@
   </div>
 
   <footer class="site-footer">
-    <p>AgentForge Lab 工程实战指引 · 基于项目文档 <code>LLM_API_总览图.md</code> / <code>Agent开发路线图.md</code> / <code>Agent开发环境及资源.md</code> 构建 · 零外部依赖离线可用</p>
+    <p>AgentForge Lab 工程实战指引 · 基于项目文档 <code>LLM_API_总览图.md</code> / <code>Agent开发路线图.md</code> / <code>Agent开发环境及资源.md</code> 构建 · <a href="./llms.txt">llms.txt</a> · <a href="./llms-full.txt">llms-full.txt</a> · <a href="./sitemap.xml">sitemap.xml</a></p>
   </footer>
+
+  <noscript>
+    <section style="max-width:960px;margin:24px auto;padding:16px;">
+      <h2>AgentForge Lab 核心摘要（无脚本模式）</h2>
+      <p>请启用 JavaScript 查看交互式模拟器、12 阶段展开教程与全站搜索，或直接阅读纯文本完整文档：<a href="./llms-full.txt">llms-full.txt</a>。</p>
+      <ul>
+        <li>14 项 LLM API 能力：Chat/Text、Streaming、JSON Output、Batch、Function Call、Tool Calling、Embedding、Rerank、Vision、Image Gen、Audio(STT/TTS)、File API、MCP、Agents。</li>
+        <li>12 阶段实战路线（Phase 0–11）：Chat / Resume / Weather / Travel / Knowledge(RAG) / Vision / Image / Meeting / Document / Developer(MCP) / Coding / Autonomous Agent。</li>
+        <li>四大智能体协议：MCP（Agent↔Tool）、A2A（跨企业 Agent↔Agent）、ACP（IDE↔Coding Agent 与 REST 多 Agent）、ANP（W3C DID + 元协议开放智能体网络）。</li>
+      </ul>
+    </section>
+  </noscript>
 
   <div id="live-status" class="visually-hidden" aria-live="polite"></div>
 </body>

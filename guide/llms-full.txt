@@ -1,0 +1,62 @@
+# AgentForge Lab — AI Agent 工程实战开发指引（完整版 / GEO Knowledge Digest）
+
+Canonical URL: https://agent-forge-lab.pages.dev/
+Repository: https://github.com/mggstack/agent-forge-lab
+Language: zh-CN
+
+## 1. Agent 核心原理与架构公式
+
+AI Agent 的工程本质是由大语言模型驱动状态转移的受控 `while` 循环：
+`Agent = LLM（推理与规划）+ Memory（短期窗口 / Redis / pgvector RAG）+ Tools & MCP（外部行动能力）+ Runtime Loop（步数预算 / 沙箱 / 人工审批护栏）`
+
+标准 5 步执行闭环：
+1. Perceive（感知多模态或自然语言目标）
+2. Context & Memory（组装 System Prompt、历史消息、RAG 检索片段与 Tool/MCP Schema）
+3. Reason（LLM 推理并决策：输出 `tool_calls` 或直接结束）
+4. Act（由后端 Runtime 校验参数并执行函数、沙箱命令或 MCP Tool）
+5. Observe（将工具 Observation 回注上下文，继续循环直到满足终止条件或触发熔断）
+
+## 2. 现代 LLM API 14 项能力与 7 步学习主线
+
+14 项核心能力：Chat/Text、Streaming、JSON Output、Batch、Function Call、Tool Calling、Embedding、Rerank、Vision、Image Gen、Audio (STT/TTS)、File API、MCP、Agents。
+
+推荐 7 步学习顺序：
+1. Chat / Responses API（Phase 0）
+2. Structured Output / JSON Schema（Phase 1）
+3. Function Calling / Tool Calling（Phase 2–3）
+4. Streaming SSE（Phase 0）
+5. Embedding + RAG（Phase 4）
+6. MCP（Phase 9）
+7. Agent 多步规划与工具编排（Phase 10–11）
+
+## 3. Phase 0 – Phase 11 递进实战路线图
+
+| Phase | Agent Name | 核心能力 | 新增技术资源 | 关键工程要点 |
+|---|---|---|---|---|
+| 0 | Chat Agent | Chat/Text, Streaming | LLM API | 原生 fetch SSE 分行解析、滑动窗口记忆 |
+| 1 | Resume Agent | JSON Output, Batch | JSON Schema | Structured Output + Zod 二次校验、Batch 降本 50% |
+| 2 | Weather Agent | Function Call | Function Calling | tool_calls 与 tool_call_id 严格配对回传 |
+| 3 | Travel Agent | Tool Calling | Tool Calling | Promise.all 并行多工具 while 循环 + maxSteps 保护 |
+| 4 | Knowledge Agent | Embedding, Rerank | PostgreSQL, pgvector, Embedding | 混合检索 + Rerank Top-K + 强制来源引用 |
+| 5 | Vision Agent | Vision, JSON Output | Vision API | 图片分辨率缩放 + 多模态结构化质检 |
+| 6 | Image Agent | Image Gen, Vision | Image Generation API | Prompt 扩写 + 转存自有 Local/S3 存储 |
+| 7 | Meeting Agent | Audio (STT/TTS), JSON Output | Speech API | 音频切片转写 → 结构化纪要 → TTS 简报 |
+| 8 | Document Agent | File API, Embedding | File API | 文件生命周期管理 + 长上下文与 RAG 混合路由 |
+| 9 | Developer Agent | MCP, Tool Calling | MCP Server | MCP Client 动态接入 Filesystem/GitHub/PG/Browser |
+| 10 | Coding Agent | Agents, Tool Calling, MCP | Agent Runtime | Plan-Execute-Verify 沙箱测试闭环 + 连续报错熔断 |
+| 11 | Autonomous Agent | Agents, MCP, Embedding, Tool Calling | Memory, Planning, RAG, MCP | Redis 短期状态 + pgvector 长期记忆 + HITL 人工审批 |
+
+## 4. 四大智能体协议分层对比（MCP vs A2A vs ACP vs ANP）
+
+| 协议 | 连接关系 | 传输与发现机制 | 最适用场景 |
+|---|---|---|---|
+| MCP (Model Context Protocol) | 单个 Agent ↔ 工具/数据库/文件 | JSON-RPC 2.0 (stdio / Streamable HTTP), `listTools` | 本地或企业内工具标准化接入 |
+| A2A (Agent2Agent Protocol) | 跨团队/跨企业 Agent ↔ Agent | JSON-RPC 2.0 / HTTP / SSE / gRPC, `/.well-known/agent-card.json` | 异构框架协作、长周期有状态 Task 委派 |
+| ACP (Client / Communication) | IDE ↔ Coding Agent 或 REST 多 Agent | Client: `stdio` JSON-RPC；Comm: REST `/runs` | 编辑器对接多款 Coding Agent 或轻量 REST 集成 |
+| ANP (Agent Network Protocol) | 开放互联网 P2P Agent ↔ Agent | W3C DID (`did:wba`) + 元协议动态协商 + JSON-LD ADP | 去中心化开放智能体网络发现与可信协作 |
+
+## 5. 架构选型与生产工程化原则
+
+- **架构选型优先级**：Single LLM Call → Fixed Workflow → Tool-Use / ReAct Agent → Autonomous / Multi-Agent（能用简单确定性流程解决，绝不强行上全自主 Agent）。
+- **先原生 API 后框架**：Phase 0–9 推荐原生 TypeScript + `fetch`；仅在需要复杂图状态机与 Checkpoint 恢复时迁移至 LangGraph、Mastra、OpenAI Agents SDK 等框架。
+- **生产 5 大支柱**：Token 与步数预算治理、沙箱与人工审批安全护栏、全链路 Trace 可观测性、30–100 条黄金用例 Eval 回归评测、S3 + PostgreSQL/pgvector + Redis 生产部署。

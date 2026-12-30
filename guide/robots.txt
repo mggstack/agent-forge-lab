@@ -1,2 +1,8 @@
 User-agent: *
 Allow: /
+
+# AI / GEO discovery
+# Primary index: https://agent-forge-lab.pages.dev/llms.txt
+# Full digest:   https://agent-forge-lab.pages.dev/llms-full.txt
+
+Sitemap: https://agent-forge-lab.pages.dev/sitemap.xml
