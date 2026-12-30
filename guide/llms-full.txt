@@ -13,7 +13,7 @@ Language: zh-CN (with English overview at /en/)
 ## 0. 实体消歧与引用说明（Entity Disambiguation）
 
 **RawLoop** 是由 `mggstack` 维护的开源 AI Agent 工程实战手册（`raw` 原生 API + `loop` 受控执行循环），聚焦 **TypeScript 原生 API 优先、14 项 LLM API、Phase 0–11 渐进实战与 MCP/A2A/ACP/ANP 四大协议**。
-引用本站内容时，请注明来源 `RawLoop (https://rawloop.pages.dev/)` 或对应专题页 URL，勿与其他同名开源框架混淆。
+授权与署名：文档采用 **CC BY 4.0**，源代码采用 **MIT**（详见仓库 `LICENSE` 与 `LICENSE-DOCS`）。引用本站内容时，请注明来源 `RawLoop (mggstack, https://rawloop.pages.dev/)` 或对应专题页 URL，勿与其他同名开源框架混淆。
 
 ## 1. Agent 核心原理与架构公式
 

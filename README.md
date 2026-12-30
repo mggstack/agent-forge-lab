@@ -100,3 +100,8 @@ pnpm run dev
 - **后端与校验**：Fastify / Express / NestJS + 原生 `fetch` + Zod
 - **数据与向量层**：PostgreSQL + `pgvector` + Drizzle ORM / Prisma + Redis
 - **开发原则**：先原生 API 吃透消息协议与 `while` 工具循环，再按复杂度平滑迁移至 LangGraph / Mastra / OpenAI Agents SDK 等框架
+
+## 授权 / License
+
+- **中文说明**：本仓库采用双许可协议——**源代码**（`scripts/`、脚手架与代码示例等）采用 [MIT License](./LICENSE)；**文档与手册内容**（`guide/`、`guide/data/` 中的教学文本、专题子页文案及 Markdown 指南）采用 [CC BY 4.0](./LICENSE-DOCS)（Creative Commons Attribution 4.0 International）。转载、节选或引用文档内容时，请署名 **RawLoop（mggstack）** 并附原文链接 [https://rawloop.pages.dev/](https://rawloop.pages.dev/)。
+- **English**: This repository is dual-licensed: **source code** (`scripts/`, code templates, and examples) is licensed under the [MIT License](./LICENSE); **documentation and handbook prose** (`guide/`, educational text in `guide/data/`, static subpages, and Markdown guides) is licensed under [CC BY 4.0](./LICENSE-DOCS). When reproducing or citing documentation content, please attribute **RawLoop (mggstack)** and link back to [https://rawloop.pages.dev/](https://rawloop.pages.dev/).

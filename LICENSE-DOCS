@@ -1,0 +1,28 @@
+# Documentation License — Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 mggstack (RawLoop)
+
+## Scope
+
+All prose, handbook chapters, architectural explanations, comparison tables, FAQs,
+and educational documentation in this repository — including `guide/` HTML/text
+content, `guide/data/` educational text, `guide/llms.txt`, `guide/llms-full.txt`,
+and top-level Markdown guides — are licensed under the
+**Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
+
+Source code, build/CI scripts (`scripts/`), and standalone code snippets are
+separately licensed under the **MIT License** (see `./LICENSE`).
+
+## Attribution Requirement
+
+When reproducing, translating, adapting, or citing RawLoop documentation content,
+please provide clear attribution:
+
+- **Author / Project**: RawLoop (mggstack)
+- **Source URL**: https://rawloop.pages.dev/
+- **Repository**: https://github.com/mggstack/rawloop
+
+## Official License Links
+
+- Human-readable summary (Deed): https://creativecommons.org/licenses/by/4.0/
+- Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode.txt
