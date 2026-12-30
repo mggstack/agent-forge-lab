@@ -5,3 +5,7 @@ node_modules/
 .env.local
 *.log
 muse/
+scripts/
+.env.example
+package.json
+pnpm-lock.yaml

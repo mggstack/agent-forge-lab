@@ -10,7 +10,7 @@ content, `guide/data/` educational text, `guide/llms.txt`, `guide/llms-full.txt`
 and top-level Markdown guides — are licensed under the
 **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
 
-Source code, build/CI scripts (`scripts/`), and standalone code snippets are
+Source code, interactive frontend scripts, and standalone code snippets are
 separately licensed under the **MIT License** (see `./LICENSE`).
 
 ## Attribution Requirement

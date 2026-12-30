@@ -16,45 +16,6 @@ open guide/index.html
 xdg-open guide/index.html
 ```
 
-或启动零依赖本地开发服务器预览：
-
-```bash
-pnpm run dev
-# 访问 http://127.0.0.1:4173
-```
-
-## 本地 CI、IndexNow 与部署到 Cloudflare Pages
-
-项目内置本地 CI 校验、IndexNow 索引推送与 Cloudflare Pages 一键部署脚本（自动读取根目录 `.env`，`.env` 已在 `.gitignore` 中忽略）：
-
-1. 复制环境变量模板并填入你的 Cloudflare 凭证：
-   ```bash
-   cp .env.example .env
-   ```
-   需在 `.env` 中填写：
-   - `CLOUDFLARE_API_TOKEN`（需具备 `Cloudflare Pages: Edit` 权限）
-   - `CLOUDFLARE_ACCOUNT_ID`（32 位账户 ID）
-   - `CF_PAGES_PROJECT_NAME`（默认 `rawloop`，首次部署不存在时自动创建）
-   - `CF_PAGES_BRANCH`（默认 `main`）
-
-2. 运行本地 CI 校验、部署与 IndexNow 推送命令：
-   ```bash
-   # 仅运行静态资源、JS 语法、HTML 语义与 SEO/GEO 完整性检查
-   pnpm run ci
-
-   # 预演部署流程（校验站点 + 检查 .env，不上传）
-   pnpm run deploy:cf:dry
-
-   # 正式部署到 Cloudflare Pages（自动先跑 CI，再通过 Wrangler 发布 guide/）
-   pnpm run deploy:cf
-
-   # 部署预览分支（preview-YYYY-MM-DD）
-   pnpm run deploy:cf:preview
-
-   # 线上发版后向 IndexNow（Bing 等）提交最新页面 URL
-   pnpm run indexnow
-   ```
-
 ## 仓库结构
 
 ```text
@@ -62,11 +23,6 @@ pnpm run dev
 ├── LLM_API_总览图.md            # 14 项现代 LLM API 能力与 7 步推荐学习顺序
 ├── Agent开发路线图.md           # Phase 0 – Phase 11 渐进式 Agent 实战路线图
 ├── Agent开发环境及资源.md       # 全栈开发环境、技术栈、调试与部署资源清单
-├── scripts/
-│   ├── dev-server.mjs           # 零依赖本地预览服务器
-│   ├── verify-site.mjs          # 本地 CI（资源、JS 语法、多页 SEO/GEO/JSON-LD 校验）
-│   ├── deploy-cf.mjs            # Cloudflare Pages 部署脚本
-│   └── submit-indexnow.mjs      # IndexNow 主动索引提交脚本
 └── guide/                       # 交互式 HTML 开发指引（零 CDN 依赖，离线可用）
     ├── index.html               # 主入口页面（浅/深色切换、搜索、可见 FAQ、进度持久化）
     ├── protocols/index.html     # 四大协议对比静态专题页（含 ACP 双协议消歧）
@@ -103,5 +59,5 @@ pnpm run dev
 
 ## 授权 / License
 
-- **中文说明**：本仓库采用双许可协议——**源代码**（`scripts/`、脚手架与代码示例等）采用 [MIT License](./LICENSE)；**文档与手册内容**（`guide/`、`guide/data/` 中的教学文本、专题子页文案及 Markdown 指南）采用 [CC BY 4.0](./LICENSE-DOCS)（Creative Commons Attribution 4.0 International）。转载、节选或引用文档内容时，请署名 **RawLoop（mggstack）** 并附原文链接 [https://rawloop.pages.dev/](https://rawloop.pages.dev/)。
-- **English**: This repository is dual-licensed: **source code** (`scripts/`, code templates, and examples) is licensed under the [MIT License](./LICENSE); **documentation and handbook prose** (`guide/`, educational text in `guide/data/`, static subpages, and Markdown guides) is licensed under [CC BY 4.0](./LICENSE-DOCS). When reproducing or citing documentation content, please attribute **RawLoop (mggstack)** and link back to [https://rawloop.pages.dev/](https://rawloop.pages.dev/).
+- **中文说明**：本仓库采用双许可协议——**源代码**（前端交互脚本、脚手架与代码示例等）采用 [MIT License](./LICENSE)；**文档与手册内容**（`guide/`、`guide/data/` 中的教学文本、专题子页文案及 Markdown 指南）采用 [CC BY 4.0](./LICENSE-DOCS)（Creative Commons Attribution 4.0 International）。转载、节选或引用文档内容时，请署名 **RawLoop（mggstack）** 并附原文链接 [https://rawloop.pages.dev/](https://rawloop.pages.dev/)。
+- **English**: This repository is dual-licensed: **source code** (interactive frontend scripts, code templates, and examples) is licensed under the [MIT License](./LICENSE); **documentation and handbook prose** (`guide/`, educational text in `guide/data/`, static subpages, and Markdown guides) is licensed under [CC BY 4.0](./LICENSE-DOCS). When reproducing or citing documentation content, please attribute **RawLoop (mggstack)** and link back to [https://rawloop.pages.dev/](https://rawloop.pages.dev/).
