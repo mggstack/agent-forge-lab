@@ -7,6 +7,7 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const siteDir = path.join(rootDir, 'guide');
 
 const INDEXNOW_KEY = 'a7c4e91f3b284d609e51c82a7f04b3d9';
+const GSC_VERIFY_FILE = 'googleac4d0b50c2f92f1a.html';
 
 const requiredFiles = [
   'index.html',
@@ -23,6 +24,7 @@ const requiredFiles = [
   'llms.txt',
   'llms-full.txt',
   `${INDEXNOW_KEY}.txt`,
+  GSC_VERIFY_FILE,
   'styles/tokens.css',
   'styles/layout.css',
   'data/capabilities.js',
@@ -95,8 +97,8 @@ for (const page of htmlPages) {
     try {
       const parsed = JSON.parse(jsonLdMatch[1]);
       const rawJson = JSON.stringify(parsed);
-      if (!rawJson.includes('mggstack') || !rawJson.includes('https://github.com/mggstack/rawloop')) {
-        errors.push(`${page.rel} JSON-LD missing entity disambiguation fields (author/sameAs)`);
+      if (!rawJson.includes('mggstack') || !rawJson.includes('https://github.com/mggstack/rawloop') || !rawJson.includes('https://rawloop.pages.dev/og-cover.png')) {
+        errors.push(`${page.rel} JSON-LD missing entity disambiguation or image fields (author/sameAs/image)`);
       }
       if (!rawJson.includes('FAQPage')) {
         errors.push(`${page.rel} JSON-LD missing FAQPage`);
