@@ -277,7 +277,16 @@
       });
     });
 
-    searchInput.addEventListener('input', applyFilter);
+    let searchComposing = false;
+    searchInput.addEventListener('compositionstart', () => { searchComposing = true; });
+    searchInput.addEventListener('compositionend', () => {
+      searchComposing = false;
+      applyFilter();
+    });
+    searchInput.addEventListener('input', (e) => {
+      if (e.isComposing || searchComposing) return;
+      applyFilter();
+    });
 
     toggleAllBtn.addEventListener('click', () => {
       const expand = toggleAllBtn.getAttribute('aria-expanded') !== 'true';
@@ -342,6 +351,7 @@
     });
 
     syncToggleAllState();
+    if (typeof G.initSearch === 'function') G.initSearch(announce, syncToggleAllState);
   }
 
   renderCapabilities();

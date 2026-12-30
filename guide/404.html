@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <title>404 未找到页面 | AgentForge Lab 开发指引</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/layout.css">
+</head>
+<body>
+  <main style="max-width:640px;margin:12vh auto;padding:24px;text-align:center;">
+    <section class="hero-section">
+      <p class="eyebrow">404 · Page Not Found</p>
+      <h1>页面不存在</h1>
+      <p class="lead">你访问的路径不在 AgentForge Lab 开发指引中，请返回首页继续浏览。</p>
+      <p><a href="./index.html" class="btn-primary" style="text-decoration:none;">返回开发指引首页</a></p>
+    </section>
+  </main>
+</body>
+</html>

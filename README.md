@@ -14,11 +14,41 @@ open guide/index.html
 xdg-open guide/index.html
 ```
 
-或使用任意本地静态服务器预览：
+或启动零依赖本地开发服务器预览：
 
 ```bash
-pnpm dlx serve guide
+pnpm run dev
+# 访问 http://127.0.0.1:4173
 ```
+
+## 本地 CI 与部署到 Cloudflare Pages
+
+项目内置本地 CI 校验与 Cloudflare Pages 一键部署脚本（自动读取根目录 `.env`，`.env` 已在 `.gitignore` 中忽略）：
+
+1. 复制环境变量模板并填入你的 Cloudflare 凭证：
+   ```bash
+   cp .env.example .env
+   ```
+   需在 `.env` 中填写：
+   - `CLOUDFLARE_API_TOKEN`（需具备 `Cloudflare Pages: Edit` 权限）
+   - `CLOUDFLARE_ACCOUNT_ID`（32 位账户 ID）
+   - `CF_PAGES_PROJECT_NAME`（默认 `agent-forge-lab`，首次部署不存在时自动创建）
+   - `CF_PAGES_BRANCH`（默认 `main`）
+
+2. 运行本地 CI 校验与部署命令：
+   ```bash
+   # 仅运行静态资源、JS 语法、HTML 语义与内容完整性检查
+   pnpm run ci
+
+   # 预演部署流程（校验站点 + 检查 .env，不上传）
+   pnpm run deploy:cf:dry
+
+   # 正式部署到 Cloudflare Pages（自动先跑 CI，再通过 Wrangler 发布 guide/）
+   pnpm run deploy:cf
+
+   # 部署预览分支（preview-YYYY-MM-DD）
+   pnpm run deploy:cf:preview
+   ```
 
 ## 仓库结构
 

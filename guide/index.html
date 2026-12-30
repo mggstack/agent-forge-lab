@@ -11,6 +11,11 @@
     } catch {}
   </script>
   <title>Agent 工程实战开发指引 | AgentForge Lab 全栈路线图</title>
+  <meta name="description" content="AgentForge Lab 交互式 AI Agent 工程实战开发指引：涵盖 14 项 LLM API 能力、Phase 0–11 渐进实战路线、MCP / A2A / ACP / ANP 协议与企业应用场景。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Agent 工程实战开发指引 | AgentForge Lab 全栈路线图">
+  <meta property="og:description" content="用一个持续演进的全栈项目深入理解 Agent 原理、工程开发、四大智能体协议与生产落地。">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles/tokens.css">
   <link rel="stylesheet" href="./styles/layout.css">
   <script defer src="./data/capabilities.js"></script>
@@ -20,6 +25,7 @@
   <script defer src="./data/scenarios.js"></script>
   <script defer src="./data/protocols.js"></script>
   <script defer src="./js/simulator.js"></script>
+  <script defer src="./js/search.js"></script>
   <script defer src="./js/app.js"></script>
 </head>
 <body>
@@ -33,8 +39,19 @@
       </div>
 
       <search class="header-search">
-        <label for="guide-search" class="visually-hidden">搜索 Phase、LLM API 能力或关键词</label>
-        <input type="search" id="guide-search" placeholder="搜索 Phase / RAG / MCP / Streaming...">
+        <label for="guide-search" class="visually-hidden">全站搜索 Phase、协议、LLM API 或场景</label>
+        <input
+          type="search"
+          id="guide-search"
+          role="combobox"
+          aria-expanded="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+          autocomplete="off"
+          placeholder="全站搜索 Phase / A2A / ACP / ANP / RAG...（按 / 聚焦）"
+        >
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <div id="search-results" class="search-dropdown" role="listbox" aria-label="全站搜索结果" hidden></div>
       </search>
 
       <div class="header-actions">

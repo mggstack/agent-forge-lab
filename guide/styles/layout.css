@@ -45,16 +45,80 @@ pre code { background: none; padding: 0; font-size: 0.86rem; }
   font-size: 0.8rem;
   font-weight: 800;
 }
-.header-search { flex: 1 1 220px; max-width: 420px; }
+.header-search { position: relative; flex: 1 1 240px; max-width: 460px; }
 .header-search input {
   width: 100%;
   min-block-size: 36px;
-  padding: 6px 12px;
+  padding: 6px 34px 6px 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface-alt);
   color: var(--text);
   font: inherit;
+}
+.search-kbd {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 1px 6px;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+.header-search input:focus + .search-kbd,
+.header-search input:not(:placeholder-shown) + .search-kbd {
+  opacity: 0;
+}
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 120;
+  max-height: 420px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.16);
+  padding: 6px;
+  display: grid;
+  gap: 4px;
+}
+.search-dropdown[hidden] { display: none; }
+.search-summary, .search-empty {
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.search-result-item {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  display: grid;
+  gap: 3px;
+}
+.search-result-item:hover, .search-result-item.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.search-result-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; }
+.search-result-snippet { font-size: 0.8rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-dropdown mark {
+  background: var(--warn-soft);
+  color: var(--warn);
+  padding: 0 2px;
+  border-radius: 3px;
 }
 .header-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
 .progress-pill {
