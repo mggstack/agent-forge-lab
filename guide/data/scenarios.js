@@ -38,7 +38,7 @@ window.AGENT_GUIDE.pillars = [
 ];
 
 window.AGENT_GUIDE.milestones = [
-  { week: 'Week 1 · 基础交互与工具编排（Phase 0–3）', detail: '搭建 agentforge-lab 骨架，跑通 SSE 流式对话、JSON Schema 抽取、Function Calling 与多工具 while 循环，彻底吃透原生 API。' },
+  { week: 'Week 1 · 基础交互与工具编排（Phase 0–3）', detail: '搭建 rawloop 骨架，跑通 SSE 流式对话、JSON Schema 抽取、Function Calling 与多工具 while 循环，彻底吃透原生 API。' },
   { week: 'Week 2 · 私有知识与视觉多模态（Phase 4–6）', detail: '启动 Docker pgvector，完成混合检索 + Rerank 知识库问答，并打通 Vision 结构化分析与文生图资产落盘。' },
   { week: 'Week 3 · 音视频、长文档与 MCP（Phase 7–9）', detail: '实现会议 STT→纪要→TTS 管线与 File API 长文档分析，随后接入 Filesystem/GitHub/PostgreSQL/Browser MCP Server。' },
   { week: 'Week 4 · 自主智能体与上线交付（Phase 10–11）', detail: '构建带沙箱与熔断的 Coding Agent Runtime，叠加 Redis + pgvector 长期记忆、人工审批与 Eval 评测，部署上线。' }

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <title>RawLoop — Native-API-First AI Agent Engineering Handbook (TypeScript · Phase 0–11 · MCP/A2A/ACP/ANP)</title>
+  <meta name="description" content="RawLoop by mggstack is an open-source, native-API-first TypeScript AI Agent engineering handbook covering 14 LLM API capabilities, a 12-phase roadmap (Phase 0–11), pgvector RAG, and MCP/A2A/ACP/ANP protocols.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://rawloop.pages.dev/en/">
+  <link rel="alternate" hreflang="en" href="https://rawloop.pages.dev/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://rawloop.pages.dev/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RawLoop">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://rawloop.pages.dev/en/">
+  <meta property="og:title" content="RawLoop — Native-API-First AI Agent Engineering Handbook">
+  <meta property="og:description" content="Build AI Agents with raw TypeScript fetch loops first, then adopt frameworks when needed. Covers 14 LLM APIs, Phase 0–11, and MCP/A2A/ACP/ANP.">
+  <meta property="og:image" content="https://rawloop.pages.dev/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RawLoop — AI Agent Engineering Handbook">
+  <meta name="twitter:image" content="https://rawloop.pages.dev/og-cover.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://rawloop.pages.dev/en/#article",
+        "headline": "RawLoop: Native-API-First AI Agent Engineering Handbook (Phase 0–11 & MCP/A2A/ACP/ANP)",
+        "url": "https://rawloop.pages.dev/en/",
+        "inLanguage": "en",
+        "datePublished": "2026-12-30",
+        "dateModified": "2026-12-30",
+        "author": { "@type": "Person", "name": "mggstack", "url": "https://github.com/mggstack" },
+        "publisher": { "@type": "Organization", "name": "RawLoop", "url": "https://rawloop.pages.dev/" },
+        "sameAs": ["https://github.com/mggstack/rawloop"],
+        "about": ["RawLoop", "AI Agent", "TypeScript", "MCP", "A2A", "ACP", "ANP", "pgvector RAG"]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://rawloop.pages.dev/en/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is RawLoop?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RawLoop (maintained by mggstack at https://rawloop.pages.dev/ and https://github.com/mggstack/rawloop) is an open-source, native-API-first AI Agent engineering handbook for TypeScript and backend developers. It teaches 14 LLM API capabilities, a 12-phase roadmap (Phase 0–11), and MCP/A2A/ACP/ANP protocols before introducing orchestration frameworks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do MCP, A2A, ACP, and ANP differ in RawLoop's architecture model?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MCP connects a single agent to local or enterprise tools; A2A enables cross-organization agent-to-agent stateful task delegation via Agent Cards; ACP disambiguates Agent Client Protocol (IDE to coding agent over stdio JSON-RPC) from Agent Communication Protocol (REST /runs multi-framework messaging); ANP targets decentralized open-internet P2P agent collaboration using W3C DID (did:wba)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">RL</span>
+        <a href="../" class="brand-title" style="text-decoration:none;color:inherit;">RawLoop Handbook</a>
+      </div>
+      <nav aria-label="Section navigation" style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.9rem;">
+        <a href="../">中文交互首页</a>
+        <a href="../protocols/">Protocols</a>
+        <a href="../roadmap/">Roadmap</a>
+        <a href="./" aria-current="page"><strong>English</strong></a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width:980px;margin:0 auto;padding:28px 20px 64px;">
+    <section class="section hero-section">
+      <p class="eyebrow">RawLoop · English Engineering Overview &amp; Entity Summary</p>
+      <h1>RawLoop: Native-API-First AI Agent Engineering Handbook</h1>
+      <p class="lead">
+        <strong>Direct Answer</strong>: <strong>RawLoop</strong> (by <a href="https://github.com/mggstack">mggstack</a>,
+        canonical site <code>https://rawloop.pages.dev/</code>, repository <code>github.com/mggstack/rawloop</code>) is a
+        progressive TypeScript &amp; Node.js engineering handbook that teaches how to build production AI Agents from raw LLM API
+        <code>while</code> loops first—covering <strong>14 LLM API capabilities</strong>, <strong>Phase 0–11</strong>,
+        <strong>PostgreSQL + pgvector RAG</strong>, and <strong>MCP / A2A / ACP / ANP</strong>—before adopting frameworks like LangGraph or Mastra.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>1. Core Formula &amp; Stack</h2>
+      <p><code>Agent = LLM (Reasoning) + Memory (Context / Redis / pgvector RAG) + Tools &amp; MCP (Actions) + Runtime Loop (Budgets, Sandbox &amp; HITL Guardrails)</code></p>
+      <ul>
+        <li><strong>Stack</strong>: Node.js LTS, pnpm, TypeScript, Fastify, native <code>fetch</code>, Zod, PostgreSQL + <code>pgvector</code>, Drizzle ORM, Redis.</li>
+        <li><strong>7-Step Learning Path</strong>: Chat/Responses API → Structured Output → Function/Tool Calling → SSE Streaming → pgvector RAG → MCP → Autonomous Runtime.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>2. Protocol Layering Matrix (MCP / A2A / ACP / ANP)</h2>
+      <div class="table-wrap" role="region" aria-label="Protocol comparison table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Protocol</th>
+              <th>Scope</th>
+              <th>Transport &amp; Discovery</th>
+              <th>Primary Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>MCP</strong></td><td>Agent ↔ Tools / Data</td><td>JSON-RPC 2.0 (stdio / Streamable HTTP)</td><td>Standardized tool, DB, and file access</td></tr>
+            <tr><td><strong>A2A</strong></td><td>Cross-Org Agent ↔ Agent</td><td>JSON-RPC / HTTP / SSE / gRPC + Agent Card</td><td>Stateful task delegation across heterogeneous agents</td></tr>
+            <tr><td><strong>ACP (Client)</strong></td><td>IDE ↔ Coding Agent</td><td>Local <code>stdio</code> JSON-RPC 2.0</td><td>Editor-agnostic coding agent integration (Zed / JetBrains)</td></tr>
+            <tr><td><strong>ACP (Comm)</strong></td><td>Server Agent ↔ Agent</td><td>HTTP REST <code>/runs</code></td><td>Lightweight REST multi-agent messaging (converging with A2A)</td></tr>
+            <tr><td><strong>ANP</strong></td><td>Open-Internet P2P</td><td>W3C DID (<code>did:wba</code>) + Meta-Protocol</td><td>Decentralized discovery and trusted P2P agent networks</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>3. Frequently Asked Questions</h2>
+      <div class="phases-list">
+        <details class="phase-card" open>
+          <summary class="phase-summary"><strong>What is RawLoop?</strong></summary>
+          <div class="phase-body">
+            <p>RawLoop (maintained by mggstack at <code>https://rawloop.pages.dev/</code> and <code>https://github.com/mggstack/rawloop</code>) is an open-source, native-API-first AI Agent engineering handbook for TypeScript and backend developers. It teaches 14 LLM API capabilities, a 12-phase roadmap (Phase 0–11), and MCP/A2A/ACP/ANP protocols before introducing orchestration frameworks.</p>
+          </div>
+        </details>
+        <details class="phase-card" open>
+          <summary class="phase-summary"><strong>How do MCP, A2A, ACP, and ANP differ in RawLoop's architecture model?</strong></summary>
+          <div class="phase-body">
+            <p>MCP connects a single agent to local or enterprise tools; A2A enables cross-organization agent-to-agent stateful task delegation via Agent Cards; ACP disambiguates Agent Client Protocol (IDE to coding agent over stdio JSON-RPC) from Agent Communication Protocol (REST /runs multi-framework messaging); ANP targets decentralized open-internet P2P agent collaboration using W3C DID (<code>did:wba</code>).</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>RawLoop by <a href="https://github.com/mggstack">mggstack</a> · <a href="../">Chinese Interactive Guide</a> · <a href="../protocols/">Protocols</a> · <a href="../roadmap/">Roadmap</a> · <a href="../llms.txt">llms.txt</a> · <a href="../llms-full.txt">llms-full.txt</a></p>
+  </footer>
+</body>
+</html>

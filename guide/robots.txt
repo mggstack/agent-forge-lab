@@ -1,8 +1,41 @@
+# RawLoop (https://rawloop.pages.dev/)
+# Explicitly allow major search engines and AI search / GEO crawlers.
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
 User-agent: *
 Allow: /
 
-# AI / GEO discovery
-# Primary index: https://agent-forge-lab.pages.dev/llms.txt
-# Full digest:   https://agent-forge-lab.pages.dev/llms-full.txt
+# AI / GEO discovery (not listed in sitemap.xml)
+# Primary index: https://rawloop.pages.dev/llms.txt
+# Full digest:   https://rawloop.pages.dev/llms-full.txt
 
-Sitemap: https://agent-forge-lab.pages.dev/sitemap.xml
+Sitemap: https://rawloop.pages.dev/sitemap.xml

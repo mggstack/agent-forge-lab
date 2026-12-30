@@ -7,6 +7,15 @@
 /index.html
   Cache-Control: public, max-age=300, must-revalidate
 
+/protocols/*
+  Cache-Control: public, max-age=300, must-revalidate
+
+/roadmap/*
+  Cache-Control: public, max-age=300, must-revalidate
+
+/en/*
+  Cache-Control: public, max-age=300, must-revalidate
+
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=3600
@@ -18,6 +27,10 @@
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
+
+/a7c4e91f3b284d609e51c82a7f04b3d9.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=86400
 
 /styles/*
   Cache-Control: public, max-age=86400
@@ -32,4 +45,8 @@
   Cache-Control: public, max-age=604800
 
 /og-cover.svg
+  Cache-Control: public, max-age=604800
+
+/og-cover.png
+  Content-Type: image/png
   Cache-Control: public, max-age=604800

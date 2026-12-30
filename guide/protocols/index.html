@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <title>MCP vs A2A vs ACP vs ANP 协议全景对比与 ACP 双协议消歧 | RawLoop</title>
+  <meta name="description" content="一篇分清 MCP、A2A、ACP（Agent Client Protocol 与 Agent Communication Protocol 双协议口径辨析）与 ANP 四大 AI Agent 协议的连接关系、传输机制、发现方式与生产选型建议。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://rawloop.pages.dev/protocols/">
+  <link rel="alternate" hreflang="zh-CN" href="https://rawloop.pages.dev/protocols/">
+  <link rel="alternate" hreflang="en" href="https://rawloop.pages.dev/en/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RawLoop">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://rawloop.pages.dev/protocols/">
+  <meta property="og:title" content="MCP vs A2A vs ACP vs ANP 协议全景对比 | RawLoop">
+  <meta property="og:description" content="四大 AI Agent 协议分层对比与 ACP 双协议（Client vs Communication）明确消歧。">
+  <meta property="og:image" content="https://rawloop.pages.dev/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MCP vs A2A vs ACP vs ANP 协议全景对比 | RawLoop">
+  <meta name="twitter:image" content="https://rawloop.pages.dev/og-cover.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://rawloop.pages.dev/protocols/#article",
+        "headline": "MCP vs A2A vs ACP vs ANP：现代 AI Agent 四大协议分层对比与 ACP 双协议消歧",
+        "url": "https://rawloop.pages.dev/protocols/",
+        "inLanguage": "zh-CN",
+        "datePublished": "2026-12-30",
+        "dateModified": "2026-12-30",
+        "author": { "@type": "Person", "name": "mggstack", "url": "https://github.com/mggstack" },
+        "publisher": { "@type": "Organization", "name": "RawLoop", "url": "https://rawloop.pages.dev/" },
+        "sameAs": ["https://github.com/mggstack/rawloop"],
+        "about": ["MCP", "A2A", "Agent Client Protocol", "Agent Communication Protocol", "ANP"]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://rawloop.pages.dev/protocols/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Agent Client Protocol 和 Agent Communication Protocol 同名 ACP 有什么区别？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "两者解决完全不同的层级：Agent Client Protocol（由 Zed/JetBrains 等推动）用于本地 IDE 编辑器通过 stdio JSON-RPC 接入多款 Coding Agent；Agent Communication Protocol（由 IBM/Linux Foundation 发起）用于服务端跨框架 Agent 通过 REST /runs 进行异步任务通信，并正与 A2A 生态融合。RawLoop 在文档中始终显式写明全称以消除歧义。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "生产系统里 MCP 和 A2A 是替代关系还是互补关系？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "是分层互补关系：MCP 负责垂直层（单个 Agent 挂载数据库、文件系统、内部 API 等工具），A2A 负责水平层（不同团队或异构框架的 Agent 之间通过 Agent Card 与有状态 Task 互相委派任务）。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">RL</span>
+        <a href="../" class="brand-title" style="text-decoration:none;color:inherit;">RawLoop 工程实战手册</a>
+      </div>
+      <nav aria-label="专题导航" style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.9rem;">
+        <a href="../">交互式首页</a>
+        <a href="./" aria-current="page"><strong>协议对比</strong></a>
+        <a href="../roadmap/">Phase 0–11 路线图</a>
+        <a href="../en/">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width:980px;margin:0 auto;padding:28px 20px 64px;">
+    <section class="section hero-section">
+      <p class="eyebrow">RawLoop · Protocol Architecture Guide</p>
+      <h1>MCP vs A2A vs ACP vs ANP：AI Agent 四大协议全景对比</h1>
+      <p class="lead">
+        <strong>一句话结论</strong>：四大协议不是彼此替代，而是按“工具连接 → 编辑器集成 → 跨团队任务委派 → 开放互联网 P2P 互联”分层互补——
+        内部工具用 <strong>MCP</strong>，IDE 接编码 Agent 用 <strong>ACP（Agent Client Protocol）</strong>，跨组织多 Agent 协作用 <strong>A2A</strong>，去中心化开放网络探索 <strong>ANP</strong>。
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>1. 四大智能体协议分层对比表</h2>
+      <div class="table-wrap" role="region" aria-label="MCP A2A ACP ANP 对比表" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>协议</th>
+              <th>连接对象</th>
+              <th>核心传输与发现机制</th>
+              <th>典型生产场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>MCP</strong><br>Model Context Protocol</td>
+              <td>单个 Agent ↔ 工具 / 数据库 / 文件</td>
+              <td>JSON-RPC 2.0（<code>stdio</code> / Streamable HTTP），<code>tools/list</code></td>
+              <td>统一接入 PostgreSQL、GitHub、本地文件系统与企业内部 API</td>
+            </tr>
+            <tr>
+              <td><strong>A2A</strong><br>Agent2Agent Protocol</td>
+              <td>跨团队 / 跨企业 Agent ↔ Agent</td>
+              <td>HTTP / JSON-RPC / SSE / gRPC，<code>/.well-known/agent-card.json</code></td>
+              <td>异构框架协作、长周期有状态 Task 委派与 Artifact 交付</td>
+            </tr>
+            <tr>
+              <td><strong>ACP（Client）</strong><br>Agent Client Protocol</td>
+              <td>IDE / 编辑器 ↔ 本地 Coding Agent</td>
+              <td><code>stdio</code> JSON-RPC 2.0 双向会话流</td>
+              <td>Zed / JetBrains 等编辑器统一切换多款 Coding Agent</td>
+            </tr>
+            <tr>
+              <td><strong>ACP（Comm）</strong><br>Agent Communication Protocol</td>
+              <td>服务端多框架 Agent ↔ Agent</td>
+              <td>HTTP REST <code>/runs</code>（同步 / 异步 / SSE）</td>
+              <td>轻量 REST 风格微服务 Agent 集成（正与 A2A 生态融合演进）</td>
+            </tr>
+            <tr>
+              <td><strong>ANP</strong><br>Agent Network Protocol</td>
+              <td>开放互联网 P2P Agent ↔ Agent</td>
+              <td>W3C DID（<code>did:wba</code>）+ 元协议动态协商 + JSON-LD ADP</td>
+              <td>无中心注册表的开放智能体发现、跨域身份认证与自动协商</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>2. ACP 同名双协议消歧与 RawLoop 口径说明</h2>
+      <p class="section-intro">
+        在搜索引擎与大模型问答中，“ACP 协议”经常出现口径分裂。<strong>RawLoop</strong> 在全站文档中采用严格消歧口径：
+      </p>
+      <ul>
+        <li><strong>Agent Client Protocol（编辑器客户端协议）</strong>：面向 <em>Editor ↔ Coding Agent</em> 场景，采用本地子进程 <code>stdio</code> JSON-RPC，类似 LSP（Language Server Protocol）之于语言服务。</li>
+        <li><strong>Agent Communication Protocol（智能体通信协议）</strong>：面向 <em>Server ↔ Server</em> 跨框架 Agent 通信，采用标准 REST <code>/runs</code> 接口，当前社区正推动与 Linux Foundation 下的 A2A 生态对齐融合。</li>
+      </ul>
+      <p class="hint">架构选型口诀：<strong>先用原生 API + MCP 跑通单 Agent，再按需要叠 A2A / ACP；开放互联网身份互联关注 ANP。</strong></p>
+    </section>
+
+    <section class="section">
+      <h2>3. 常见协议问答（FAQ）</h2>
+      <div class="phases-list">
+        <details class="phase-card" open>
+          <summary class="phase-summary"><strong>Agent Client Protocol 和 Agent Communication Protocol 同名 ACP 有什么区别？</strong></summary>
+          <div class="phase-body">
+            <p>两者解决完全不同的层级：Agent Client Protocol（由 Zed/JetBrains 等推动）用于本地 IDE 编辑器通过 <code>stdio</code> JSON-RPC 接入多款 Coding Agent；Agent Communication Protocol（由 IBM/Linux Foundation 发起）用于服务端跨框架 Agent 通过 REST <code>/runs</code> 进行异步任务通信，并正与 A2A 生态融合。RawLoop 在文档中始终显式写明全称以消除歧义。</p>
+          </div>
+        </details>
+        <details class="phase-card" open>
+          <summary class="phase-summary"><strong>生产系统里 MCP 和 A2A 是替代关系还是互补关系？</strong></summary>
+          <div class="phase-body">
+            <p>是分层互补关系：MCP 负责垂直层（单个 Agent 挂载数据库、文件系统、内部 API 等工具），A2A 负责水平层（不同团队或异构框架的 Agent 之间通过 Agent Card 与有状态 Task 互相委派任务）。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>RawLoop（by <a href="https://github.com/mggstack">mggstack</a>） · <a href="../">返回交互式首页</a> · <a href="../roadmap/">Phase 0–11 路线图</a> · <a href="../en/">English</a> · <a href="../llms.txt">llms.txt</a></p>
+  </footer>
+</body>
+</html>

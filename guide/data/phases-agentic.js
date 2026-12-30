@@ -20,7 +20,7 @@ window.AGENT_GUIDE.phasesAgentic = [
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 
 export async function connectMcpServer(command: string, args: string[]) {
-  const client = new Client({ name: 'agentforge-dev', version: '1.0.0' });
+  const client = new Client({ name: 'rawloop-dev', version: '1.0.0' });
   await client.connect(new StdioClientTransport({ command, args }));
   const { tools } = await client.listTools();
   return {

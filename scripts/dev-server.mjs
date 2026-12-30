@@ -34,5 +34,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`AgentForge Lab Guide preview: http://127.0.0.1:${port}`);
+  console.log(`RawLoop Guide preview: http://127.0.0.1:${port}`);
 });

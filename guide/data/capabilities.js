@@ -47,9 +47,9 @@ window.AGENT_GUIDE.envChecklist = [
 
 window.AGENT_GUIDE.starterTemplates = [
   {
-    title: '统一项目目录骨架（agentforge-lab/）',
+    title: '统一项目目录骨架（rawloop/）',
     lang: 'text',
-    code: `agentforge-lab/
+    code: `rawloop/
 ├── pnpm-workspace.yaml
 ├── docker-compose.yml          # PostgreSQL (pgvector) + Redis
 ├── .env.example                # LLM_API_KEY / DATABASE_URL / REDIS_URL
@@ -78,7 +78,7 @@ window.AGENT_GUIDE.starterTemplates = [
     environment:
       POSTGRES_USER: agent
       POSTGRES_PASSWORD: agent_dev_password
-      POSTGRES_DB: agentforge
+      POSTGRES_DB: rawloop
     volumes:
       - pgdata:/var/lib/postgresql/data
   redis:
@@ -101,7 +101,7 @@ pnpm add fastify zod pg drizzle-orm ioredis
 LLM_BASE_URL="https://api.openai.com/v1"
 LLM_API_KEY="sk-..."
 LLM_MODEL="gpt-4.1-mini"
-DATABASE_URL="postgres://agent:agent_dev_password@localhost:5432/agentforge"
+DATABASE_URL="postgres://agent:agent_dev_password@localhost:5432/rawloop"
 REDIS_URL="redis://localhost:6379"`
   }
 ];

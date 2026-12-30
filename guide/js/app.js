@@ -1,8 +1,8 @@
 (function () {
   const G = window.AGENT_GUIDE || {};
   const allPhases = [].concat(G.phasesCore || [], G.phasesMultimodal || [], G.phasesAgentic || []);
-  const STORAGE_PHASES = 'agentforge-completed-phases';
-  const STORAGE_ENV = 'agentforge-env-checks';
+  const STORAGE_PHASES = 'rawloop-completed-phases';
+  const STORAGE_ENV = 'rawloop-env-checks';
 
   const liveEl = document.getElementById('live-status');
   function announce(msg) {
@@ -105,7 +105,7 @@
               </div>
             </div>
             <div>
-              <strong>开发步骤（在 agentforge-lab 中增量落地）：</strong>
+              <strong>开发步骤（在 rawloop 中增量落地）：</strong>
               <ol style="margin:6px 0 0;padding-left:20px">${p.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
             </div>
             ${codeBlockHtml(p.codeTitle, p.code, ++codeCounter)}
@@ -180,7 +180,7 @@
           <div class="card-grid-3">
             ${p.highlights.map((h) => `<article class="info-card"><h3 style="margin:0 0 6px">${esc(h.label)}</h3><p style="margin:0;color:var(--muted)">${esc(h.text)}</p></article>`).join('')}
           </div>
-          <h3>在 AgentForge Lab 中的实战落地步骤</h3>
+          <h3>在 RawLoop 中的实战落地步骤</h3>
           <ol style="margin:0 0 14px;padding-left:20px">${p.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
           ${codeBlockHtml(p.codeTitle, p.code, ++codeCounter)}
           <div class="phase-cols" style="margin-top:14px">

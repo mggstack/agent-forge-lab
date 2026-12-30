@@ -59,7 +59,7 @@ const missing = requiredKeys.filter((k) => {
   return !v || v.startsWith('your_');
 });
 
-const projectName = (process.env.CF_PAGES_PROJECT_NAME || 'agent-forge-lab').trim();
+const projectName = (process.env.CF_PAGES_PROJECT_NAME || 'rawloop').trim();
 const prodBranch = (process.env.CF_PAGES_BRANCH || 'main').trim();
 const deployBranch = isPreview ? `preview-${new Date().toISOString().slice(0, 10)}` : prodBranch;
 
@@ -102,4 +102,4 @@ runOrExit(
   wranglerEnv
 );
 
-console.log('\n[DEPLOY DONE] AgentForge Lab Guide deployed to Cloudflare Pages.');
+console.log('\n[DEPLOY DONE] RawLoop Guide deployed to Cloudflare Pages.');

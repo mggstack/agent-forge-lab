@@ -16,14 +16,14 @@ window.AGENT_GUIDE.protocols = [
       { label: '与 MCP 互补而非替代', text: '典型企业架构：Agent 内部通过 MCP 查数据库/调本地工具，对外通过 A2A 把跨部门或跨公司子任务委派给远端专家 Agent。' }
     ],
     steps: [
-      '在 AgentForge Lab 的 apps/api 新增 GET /.well-known/agent-card.json，声明 Travel / Knowledge 等对外技能与鉴权要求。',
+      '在 RawLoop 的 apps/api 新增 GET /.well-known/agent-card.json，声明 Travel / Knowledge 等对外技能与鉴权要求。',
       '新增 POST /a2a JSON-RPC 2.0 入口，支持 tasks/send（同步）、tasks/sendSubscribe（SSE 流式进度）与 tasks/cancel。',
       '在 Phase 11 Autonomous Agent 中实现 A2A Client：先拉取远端 Agent Card，再把子任务路由给外部 A2A Server 并监听状态流。'
     ],
     codeTitle: 'agents/protocols/a2a-server.ts — Agent Card 发布与 JSON-RPC Task 委派',
     code: `// 1. 发布标准 Agent Card: GET /.well-known/agent-card.json
 export const agentCard = {
-  name: 'AgentForgeKnowledgeAgent',
+  name: 'RawLoopKnowledgeAgent',
   description: '企业私有知识库 RAG 问答与引用核查专家',
   url: 'https://agent.example.com/a2a',
   version: '1.0.0',
@@ -104,7 +104,7 @@ rl.on('line', async (line) => {
       { label: 'Layer 3 · 应用层（ADP + JSON-LD）', text: '使用 Schema.org 等语义网本体描述 Agent 能力与接口，既支持主动拉取 /.well-known/agent-descriptions，也支持搜索引擎式被动发现。' }
     ],
     steps: [
-      '为 AgentForge Lab 生成一对 Ed25519/Secp256k1 密钥，在 /.well-known/did.json 托管符合 W3C DID 规范的 did:wba 文档。',
+      '为 RawLoop 生成一对 Ed25519/Secp256k1 密钥，在 /.well-known/did.json 托管符合 W3C DID 规范的 did:wba 文档。',
       '发布 /.well-known/agent-descriptions（JSON-LD 格式），用结构化语义声明本 Agent 支持的服务与元协议端点。',
       '编写最小签名验证中间件与元协议握手接口，体验陌生 Agent 间“验签 → 协商 Schema → 正式调用”的 P2P 流程。'
     ],

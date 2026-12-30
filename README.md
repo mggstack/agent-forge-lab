@@ -1,6 +1,8 @@
-# AgentForge Lab — AI Agent 工程实战开发指引
+# RawLoop — AI Agent 工程实战手册
 
-一套面向开发者的渐进式 AI Agent 工程实战指引与交互式离线 HTML 手册。通过**一个持续演进的统一全栈项目（`AgentForge Lab`）**，系统串联现代 LLM API 能力、Agent 核心原理、12 阶段工程开发、主流智能体协议（MCP / A2A / ACP / ANP）以及真实业务场景落地。
+> **在线阅读**：[https://rawloop.pages.dev/](https://rawloop.pages.dev/) ｜ **协议专题**：[/protocols/](https://rawloop.pages.dev/protocols/) ｜ **路线图专题**：[/roadmap/](https://rawloop.pages.dev/roadmap/) ｜ **English**：[/en/](https://rawloop.pages.dev/en/) ｜ **AI 索引**：[llms.txt](https://rawloop.pages.dev/llms.txt)
+
+一套面向全栈与后端开发者的渐进式 AI Agent 工程实战手册与交互式离线 HTML 指引。通过**一个持续演进的统一全栈项目（`RawLoop`：原生 API 手写 Loop、后按需上框架）**，系统串联 14 项现代 LLM API 能力、Phase 0–11 工程开发、MCP / A2A / ACP / ANP 四大智能体协议以及真实业务场景落地。
 
 ## 快速开始
 
@@ -21,9 +23,9 @@ pnpm run dev
 # 访问 http://127.0.0.1:4173
 ```
 
-## 本地 CI 与部署到 Cloudflare Pages
+## 本地 CI、IndexNow 与部署到 Cloudflare Pages
 
-项目内置本地 CI 校验与 Cloudflare Pages 一键部署脚本（自动读取根目录 `.env`，`.env` 已在 `.gitignore` 中忽略）：
+项目内置本地 CI 校验、IndexNow 索引推送与 Cloudflare Pages 一键部署脚本（自动读取根目录 `.env`，`.env` 已在 `.gitignore` 中忽略）：
 
 1. 复制环境变量模板并填入你的 Cloudflare 凭证：
    ```bash
@@ -32,12 +34,12 @@ pnpm run dev
    需在 `.env` 中填写：
    - `CLOUDFLARE_API_TOKEN`（需具备 `Cloudflare Pages: Edit` 权限）
    - `CLOUDFLARE_ACCOUNT_ID`（32 位账户 ID）
-   - `CF_PAGES_PROJECT_NAME`（默认 `agent-forge-lab`，首次部署不存在时自动创建）
+   - `CF_PAGES_PROJECT_NAME`（默认 `rawloop`，首次部署不存在时自动创建）
    - `CF_PAGES_BRANCH`（默认 `main`）
 
-2. 运行本地 CI 校验与部署命令：
+2. 运行本地 CI 校验、部署与 IndexNow 推送命令：
    ```bash
-   # 仅运行静态资源、JS 语法、HTML 语义与内容完整性检查
+   # 仅运行静态资源、JS 语法、HTML 语义与 SEO/GEO 完整性检查
    pnpm run ci
 
    # 预演部署流程（校验站点 + 检查 .env，不上传）
@@ -48,6 +50,9 @@ pnpm run dev
 
    # 部署预览分支（preview-YYYY-MM-DD）
    pnpm run deploy:cf:preview
+
+   # 线上发版后向 IndexNow（Bing 等）提交最新页面 URL
+   pnpm run indexnow
    ```
 
 ## 仓库结构
@@ -57,21 +62,21 @@ pnpm run dev
 ├── LLM_API_总览图.md            # 14 项现代 LLM API 能力与 7 步推荐学习顺序
 ├── Agent开发路线图.md           # Phase 0 – Phase 11 渐进式 Agent 实战路线图
 ├── Agent开发环境及资源.md       # 全栈开发环境、技术栈、调试与部署资源清单
+├── scripts/
+│   ├── dev-server.mjs           # 零依赖本地预览服务器
+│   ├── verify-site.mjs          # 本地 CI（资源、JS 语法、多页 SEO/GEO/JSON-LD 校验）
+│   ├── deploy-cf.mjs            # Cloudflare Pages 部署脚本
+│   └── submit-indexnow.mjs      # IndexNow 主动索引提交脚本
 └── guide/                       # 交互式 HTML 开发指引（零 CDN 依赖，离线可用）
-    ├── index.html               # 主入口页面（支持浅/深色切换、搜索、进度持久化）
-    ├── styles/
-    │   ├── tokens.css           # 设计令牌与双主题变量（light-dark + 降级回退）
-    │   └── layout.css           # 响应式布局、原生折叠动画与打印样式
-    ├── data/
-    │   ├── capabilities.js      # 14 项 LLM API、7 步学习主线与环境/脚手架模板
-    │   ├── phases-core.js       # Phase 0–3（Chat / Resume / Weather / Travel）
-    │   ├── phases-multimodal.js # Phase 4–8（Knowledge RAG / Vision / Image / Meeting / Document）
-    │   ├── phases-agentic.js    # Phase 9–11（Developer MCP / Coding / Autonomous）
-    │   ├── scenarios.js         # 8 大应用场景、架构选型矩阵、框架演进与生产 5 大支柱
-    │   └── protocols.js         # A2A、ACP（双协议辨析）、ANP 专题与四大协议对比表
-    └── js/
-        ├── simulator.js         # 交互式 Agent Loop 模拟器（Weather / RAG / Coding MCP）
-        └── app.js               # 渲染、筛选搜索、localStorage 进度持久化与代码复制
+    ├── index.html               # 主入口页面（浅/深色切换、搜索、可见 FAQ、进度持久化）
+    ├── protocols/index.html     # 四大协议对比静态专题页（含 ACP 双协议消歧）
+    ├── roadmap/index.html       # Phase 0–11 路线图与 14 项 LLM API 静态专题页
+    ├── en/index.html            # 英文摘要与实体消歧页
+    ├── llms.txt & llms-full.txt # AI / GEO 知识摘要入口
+    ├── og-cover.png             # 1200×630 PNG 社交分享图
+    ├── styles/                  # 设计令牌与响应式布局
+    ├── data/                    # 14 项能力、Phase 0–11、场景与协议数据模块
+    └── js/                      # Agent Loop 模拟器、全站搜索与主逻辑
 ```
 
 ## 12 阶段递进路线（Phase 0 – Phase 11）
@@ -84,10 +89,9 @@ pnpm run dev
 
 ## 智能体协议专题
 
-指引包含以下四大核心协议的原理拆解、代码骨架与分层对比：
 - **MCP（Model Context Protocol）**：单个 Agent ↔ 本地工具 / 数据库 / 文件系统
 - **A2A（Agent2Agent Protocol）**：跨框架、跨企业的有状态 Task 协作与 Agent Card 发现
-- **ACP（Agent Client Protocol & Agent Communication Protocol）**：辨析 IDE↔Coding Agent（`stdio` JSON-RPC）与多框架 REST 通信协议
+- **ACP（双协议辨析）**：明确区分 **Agent Client Protocol**（IDE ↔ Coding Agent，`stdio` JSON-RPC）与 **Agent Communication Protocol**（多框架 REST `/runs` 通信）
 - **ANP（Agent Network Protocol）**：面向开放互联网的 W3C DID（`did:wba`）身份认证与元协议动态协商
 
 ## 推荐技术栈

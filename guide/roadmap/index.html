@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <title>Phase 0–11 AI Agent 工程实战路线图与 14 项 LLM API 映射 | RawLoop</title>
+  <meta name="description" content="RawLoop 12 阶段 AI Agent 递进实战路线图（Phase 0–11）：从原生 fetch SSE 流式对话起步，依次掌握 Structured Output、Function Calling、pgvector RAG、多模态、MCP 与 Autonomous Agent Runtime。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://rawloop.pages.dev/roadmap/">
+  <link rel="alternate" hreflang="zh-CN" href="https://rawloop.pages.dev/roadmap/">
+  <link rel="alternate" hreflang="en" href="https://rawloop.pages.dev/en/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RawLoop">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://rawloop.pages.dev/roadmap/">
+  <meta property="og:title" content="Phase 0–11 AI Agent 工程实战路线图 | RawLoop">
+  <meta property="og:description" content="7 步推荐学习主线 + 14 项 LLM API 能力 + Phase 0–11 TypeScript 原生 API 优先工程路线。">
+  <meta property="og:image" content="https://rawloop.pages.dev/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Phase 0–11 AI Agent 工程实战路线图 | RawLoop">
+  <meta name="twitter:image" content="https://rawloop.pages.dev/og-cover.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://rawloop.pages.dev/roadmap/#article",
+        "headline": "RawLoop Phase 0–11：从 Chat API 到 Autonomous Agent 的 12 阶段工程路线图",
+        "url": "https://rawloop.pages.dev/roadmap/",
+        "inLanguage": "zh-CN",
+        "datePublished": "2026-12-30",
+        "dateModified": "2026-12-30",
+        "author": { "@type": "Person", "name": "mggstack", "url": "https://github.com/mggstack" },
+        "publisher": { "@type": "Organization", "name": "RawLoop", "url": "https://rawloop.pages.dev/" },
+        "sameAs": ["https://github.com/mggstack/rawloop"],
+        "about": ["AI Agent Roadmap", "LLM API", "TypeScript", "pgvector RAG", "MCP"]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://rawloop.pages.dev/roadmap/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "从零学习 AI Agent 工程开发，Phase 0 到 Phase 11 应该按什么顺序推进？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "推荐分三段递进：第 1 段（Phase 0–3）用原生 API 吃透流式对话、Structured Output 与多工具 while 循环；第 2 段（Phase 4–8）叠加 pgvector RAG、视觉、图像、语音与 File API 多模态；第 3 段（Phase 9–11）接入 MCP、沙箱 Coding Runtime 与带人工审批的 Autonomous Agent。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么 RawLoop 主张先写原生 TypeScript fetch 再评估 Agent 框架？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "手写 SSE 解析、JSON Schema 校验与 tool_call_id 回传循环只需百余行代码，却能彻底消除框架黑盒带来的调试盲区；当业务确实需要持久化图状态机与 Checkpoint 恢复时，再迁移至 LangGraph、Mastra 或 OpenAI Agents SDK 成本最低。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">RL</span>
+        <a href="../" class="brand-title" style="text-decoration:none;color:inherit;">RawLoop 工程实战手册</a>
+      </div>
+      <nav aria-label="专题导航" style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.9rem;">
+        <a href="../">交互式首页</a>
+        <a href="../protocols/">协议对比</a>
+        <a href="./" aria-current="page"><strong>Phase 0–11 路线图</strong></a>
+        <a href="../en/">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width:980px;margin:0 auto;padding:28px 20px 64px;">
+    <section class="section hero-section">
+      <p class="eyebrow">RawLoop · Progressive Engineering Roadmap</p>
+      <h1>Phase 0–11：从原生 LLM API 到 Autonomous Agent 实战路线图</h1>
+      <p class="lead">
+        <strong>一句话结论</strong>：不要一上来就套复杂多智能体框架——在同一个 <code>TypeScript + Fastify + PostgreSQL/pgvector</code> 工程里，
+        按 <strong>7 步能力主线</strong> 与 <strong>12 个递增阶段（Phase 0–11）</strong> 手写原生循环，4 周即可具备生产级 Agent 工程能力。
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>1. 推荐 7 步核心学习主线</h2>
+      <ol>
+        <li><strong>Chat / Responses API</strong>（Phase 0）— 理解消息角色、Token 窗口与上下文组装</li>
+        <li><strong>Structured Output / JSON Schema</strong>（Phase 1）— 强类型输出 + Zod 二次校验</li>
+        <li><strong>Function / Tool Calling</strong>（Phase 2–3）— <code>tool_calls</code> 与 <code>tool_call_id</code> 循环</li>
+        <li><strong>Streaming（SSE）</strong>（Phase 0）— 原生 <code>fetch</code> 逐行解析与首字延迟优化</li>
+        <li><strong>Embedding + RAG（pgvector）</strong>（Phase 4）— 混合检索、Rerank 与强制来源引用</li>
+        <li><strong>MCP（Model Context Protocol）</strong>（Phase 9）— 标准化接入外部工具与数据源</li>
+        <li><strong>Autonomous Agent Runtime</strong>（Phase 10–11）— 记忆、规划、沙箱验证与人工审批（HITL）</li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>2. Phase 0 – Phase 11 全量对照表</h2>
+      <div class="table-wrap" role="region" aria-label="Phase 0 到 11 路线图" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Phase</th>
+              <th>实战项目</th>
+              <th>核心 LLM API 能力</th>
+              <th>关键工程要点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Phase 0</td><td>Chat Agent</td><td>Chat/Text, Streaming</td><td>原生 <code>fetch</code> SSE 分行解析、滑动窗口记忆</td></tr>
+            <tr><td>Phase 1</td><td>Resume Agent</td><td>JSON Output, Batch</td><td>Structured Output + Zod 校验、Batch 离线降本 50%</td></tr>
+            <tr><td>Phase 2</td><td>Weather Agent</td><td>Function Call</td><td>单工具调度与 <code>tool_call_id</code> 严格配对回传</td></tr>
+            <tr><td>Phase 3</td><td>Travel Agent</td><td>Tool Calling</td><td><code>Promise.all</code> 并行多工具 <code>while</code> 循环 + <code>maxSteps</code></td></tr>
+            <tr><td>Phase 4</td><td>Knowledge Agent</td><td>Embedding, Rerank</td><td>PostgreSQL + pgvector 混合检索 + Rerank Top-K 引用</td></tr>
+            <tr><td>Phase 5</td><td>Vision Agent</td><td>Vision, JSON Output</td><td>图片分辨率控制 + 多模态结构化抽取质检</td></tr>
+            <tr><td>Phase 6</td><td>Image Agent</td><td>Image Gen, Vision</td><td>Prompt 扩写 + 结果转存自有 S3 / 对象存储</td></tr>
+            <tr><td>Phase 7</td><td>Meeting Agent</td><td>Audio (STT/TTS)</td><td>长音频切片转写 → 结构化会议纪要 → TTS 简报</td></tr>
+            <tr><td>Phase 8</td><td>Document Agent</td><td>File API, Embedding</td><td>文件生命周期清理 + 长上下文与 RAG 路由策略</td></tr>
+            <tr><td>Phase 9</td><td>Developer Agent</td><td>MCP, Tool Calling</td><td>MCP Client 动态连接 Filesystem / GitHub / PG / Browser</td></tr>
+            <tr><td>Phase 10</td><td>Coding Agent</td><td>Agents, MCP</td><td>Plan-Execute-Verify 沙箱测试闭环与连续报错熔断</td></tr>
+            <tr><td>Phase 11</td><td>Autonomous Agent</td><td>Agents, Memory, MCP</td><td>Redis 短期状态 + pgvector 长期记忆 + HITL 人工审批</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>3. 常见路线图问答（FAQ）</h2>
+      <div class="phases-list">
+        <details class="phase-card" open>
+          <summary class="phase-summary"><strong>从零学习 AI Agent 工程开发，Phase 0 到 Phase 11 应该按什么顺序推进？</strong></summary>
+          <div class="phase-body">
+            <p>推荐分三段递进：第 1 段（Phase 0–3）用原生 API 吃透流式对话、Structured Output 与多工具 <code>while</code> 循环；第 2 段（Phase 4–8）叠加 pgvector RAG、视觉、图像、语音与 File API 多模态；第 3 段（Phase 9–11）接入 MCP、沙箱 Coding Runtime 与带人工审批的 Autonomous Agent。</p>
+          </div>
+        </details>
+        <details class="phase-card" open>
+          <summary class="phase-summary"><strong>为什么 RawLoop 主张先写原生 TypeScript fetch 再评估 Agent 框架？</strong></summary>
+          <div class="phase-body">
+            <p>手写 SSE 解析、JSON Schema 校验与 <code>tool_call_id</code> 回传循环只需百余行代码，却能彻底消除框架黑盒带来的调试盲区；当业务确实需要持久化图状态机与 Checkpoint 恢复时，再迁移至 LangGraph、Mastra 或 OpenAI Agents SDK 成本最低。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>RawLoop（by <a href="https://github.com/mggstack">mggstack</a>） · <a href="../">返回交互式首页</a> · <a href="../protocols/">协议对比</a> · <a href="../en/">English</a> · <a href="../llms.txt">llms.txt</a></p>
+  </footer>
+</body>
+</html>

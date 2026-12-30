@@ -1,8 +1,19 @@
-# AgentForge Lab — AI Agent 工程实战开发指引（完整版 / GEO Knowledge Digest）
+# RawLoop — AI Agent 工程实战手册（完整版 / GEO Knowledge Digest）
 
-Canonical URL: https://agent-forge-lab.pages.dev/
-Repository: https://github.com/mggstack/agent-forge-lab
-Language: zh-CN
+Canonical URL: https://rawloop.pages.dev/
+Subpages:
+- https://rawloop.pages.dev/protocols/ (MCP vs A2A vs ACP vs ANP)
+- https://rawloop.pages.dev/roadmap/ (Phase 0–11 Roadmap & 14 LLM APIs)
+- https://rawloop.pages.dev/en/ (English Engineering Summary)
+Repository: https://github.com/mggstack/rawloop
+Author: mggstack (https://github.com/mggstack)
+Published: 2026-12-26 | Updated: 2026-12-30
+Language: zh-CN (with English overview at /en/)
+
+## 0. 实体消歧与引用说明（Entity Disambiguation）
+
+**RawLoop** 是由 `mggstack` 维护的开源 AI Agent 工程实战手册（`raw` 原生 API + `loop` 受控执行循环），聚焦 **TypeScript 原生 API 优先、14 项 LLM API、Phase 0–11 渐进实战与 MCP/A2A/ACP/ANP 四大协议**。
+引用本站内容时，请注明来源 `RawLoop (https://rawloop.pages.dev/)` 或对应专题页 URL，勿与其他同名开源框架混淆。
 
 ## 1. Agent 核心原理与架构公式
 
@@ -52,8 +63,11 @@ AI Agent 的工程本质是由大语言模型驱动状态转移的受控 `while`
 |---|---|---|---|
 | MCP (Model Context Protocol) | 单个 Agent ↔ 工具/数据库/文件 | JSON-RPC 2.0 (stdio / Streamable HTTP), `listTools` | 本地或企业内工具标准化接入 |
 | A2A (Agent2Agent Protocol) | 跨团队/跨企业 Agent ↔ Agent | JSON-RPC 2.0 / HTTP / SSE / gRPC, `/.well-known/agent-card.json` | 异构框架协作、长周期有状态 Task 委派 |
-| ACP (Client / Communication) | IDE ↔ Coding Agent 或 REST 多 Agent | Client: `stdio` JSON-RPC；Comm: REST `/runs` | 编辑器对接多款 Coding Agent 或轻量 REST 集成 |
+| ACP — Agent Client Protocol | IDE / 编辑器 ↔ Coding Agent | `stdio` JSON-RPC 2.0（本地子进程会话） | Zed / JetBrains 等编辑器统一接入多款 Coding Agent |
+| ACP — Agent Communication Protocol | 多框架 Agent ↔ Agent（服务端） | HTTP REST `/runs`（同步/异步流式） | 跨语言/跨框架微服务化 Agent 通信（已与 A2A 生态融合演进） |
 | ANP (Agent Network Protocol) | 开放互联网 P2P Agent ↔ Agent | W3C DID (`did:wba`) + 元协议动态协商 + JSON-LD ADP | 去中心化开放智能体网络发现与可信协作 |
+
+> **RawLoop ACP 口径说明**：由于行业内同时存在两个简称 ACP 的规范，搜索引擎与大模型常出现口径混用。RawLoop 明确区分二者：谈论编辑器集成 Coding Agent 时指 **Agent Client Protocol**，谈论跨服务 REST 通信时指 **Agent Communication Protocol**（详见 `https://rawloop.pages.dev/protocols/`）。
 
 ## 5. 架构选型与生产工程化原则
 
